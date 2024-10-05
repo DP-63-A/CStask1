@@ -1,12 +1,10 @@
 ﻿using System;
 
-namespace VectorDemo
+namespace VectorDemo;
+public static class Program
 {
-    class Program
+    public static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello World!");
-        }
+        Console.WriteLine("Hello World!");
     }
 }
