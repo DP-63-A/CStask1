@@ -9,8 +9,8 @@ public class VectorTest
     [Test]
     public void Vector_CostructorDefault_Correct()
     {
-        var V = new Vector();
-        int actualSize = V.Length;
+        var v = new Vector();
+        int actualSize = v.Length;
         Assert.True(actualSize == 3, $"Constructor Vector() or Length Property dos not work correct");
     }
 
@@ -19,8 +19,8 @@ public class VectorTest
     [TestCase(new double[] { 1.0, 2.0, 3.0 })]
     public void Vector_CostructorFromArrayAndArrayGetRef_Correct(double[] v1)
     {
-        var V = new Vector(v1);
-        var actualResult = V.GetArrayRef;
+        var v = new Vector(v1);
+        var actualResult = v.GetArrayRef;
         Assert.True(actualResult.SequenceEqual(v1), message: $"Constructor Vector(double[] ) or GetArrayRef Property dos not work correct");
     }
 
@@ -59,7 +59,7 @@ public class VectorTest
     [TestCase(new double[] { 1.0, 0.0, 0.0 }, new double[] { 0.0, 1.0, 0.0 }, new double[] { 1.0, 1.0, 0.0 })]
     [TestCase(new double[] { 1.0, 2.0, 3.0 }, new double[] { 10.0, 20.0, 30.0 }, new double[] { 11.0, 22.0, 33.0 })]
     [TestCase(new double[] { -1.0, 2.0 },    new double[] { 10.0, -20.0 },  new double[] { 9.0, -18.0 })]
-    [TestCase(new double[] { 1.0, 2.0, 3.0, 4.0}, new double[] { -10.0, 20.0, -30.0, 40.0 }, new double[] { -9.0, 22.0, -27.0, 44.0 })]
+    [TestCase(new double[] { 1.0, 2.0, 3.0, 4.0 }, new double[] { -10.0, 20.0, -30.0, 40.0 }, new double[] { -9.0, 22.0, -27.0, 44.0 })]
     public void Vector_AdditionMethod_Correct(double[] a1, double[] a2, double[] expected)
     {
         var v1 = new VectorDemo.Vector(a1);
@@ -100,7 +100,7 @@ public class VectorTest
     [TestCase(new double[] { 1.0, 2.0, 3.0 }, -1, new double[] { -1.0, -2.0, -3.0 })]
     [TestCase(new double[] { 1.0, 2.0, 3.0 }, 0, new double[] { 0.0, 0.0, 0.0 })]
     [TestCase(new double[] { 1.0, 2.0, 3.0 }, -10, new double[] { -10.0, -20.0, -30.0 })]
-    public void Vector_OperatorConstMultVector_Correct(double[] a1,double c, double[] expected)
+    public void Vector_OperatorConstMultVector_Correct(double[] a1, double c, double[] expected)
     {
         var v1 = new VectorDemo.Vector(a1);
         var actualResult = c * v1;
