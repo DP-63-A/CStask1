@@ -7,24 +7,32 @@ public class Vector
 
     public Vector()
     {
-        throw new NotImplementedException();
+        data = new double[3];
     }
 
     public Vector(int n)
     {
-        throw new NotImplementedException();
+        if (n < 0)
+        {
+            throw new ArgumentException("Vector cannot be negative");
+        }
+
+        data = new double[n];
     }
 
     public Vector(double[] d)
     {
-        throw new NotImplementedException();
+        ArgumentNullException.ThrowIfNull(d);
+
+        data = new double[d.Length];
+        Array.Copy(d, data, d.Length);
     }
 
     public int Length
     {
         get
         {
-            throw new NotImplementedException();
+            return data.Length;
         }
     }
 
@@ -32,7 +40,7 @@ public class Vector
     {
         get
         {
-            throw new NotImplementedException();
+            return data;
         }
     }
 
@@ -40,42 +48,79 @@ public class Vector
     {
         get
         {
-            throw new NotImplementedException();
+            return data[index];
         }
 
         set
         {
-            throw new NotImplementedException();
+            data[index] = value;
         }
     }
 
     public static Vector operator *(Vector v, double c)
     {
-        throw new NotImplementedException();
+        Vector result = new Vector(v.data.Length);
+
+        for (int i = 0; i < v.data.Length; i++)
+        {
+            result[i] = v.data[i] * c;
+        }
+
+        return result;
     }
 
     public static Vector operator *(double c, Vector v)
     {
-        throw new NotImplementedException();
+        return v * c;
     }
 
     public Vector Add(Vector o)
     {
-        throw new NotImplementedException();
+        if (this.data.Length != o.data.Length)
+        {
+            throw new InvalidOperationException();
+        }
+
+        Vector result = new Vector(this.data.Length);
+        for (int i = 0; i < data.Length; i++)
+        {
+            result[i] = this.data[i] + o.data[i];
+        }
+        return result;
     }
 
     public Vector Sub(Vector o)
     {
-        throw new NotImplementedException();
+        if (this.data.Length != o.data.Length)
+        {
+            throw new InvalidOperationException();
+        }
+
+        Vector result = new Vector(this.data.Length);
+        for (int i = 0; i < data.Length; i++)
+        {
+            result[i] = this.data[i] - o.data[i];
+        }
+        return result;
     }
 
     public double Scalar(Vector o)
     {
-        throw new NotImplementedException();
+        if (this.data.Length != o.data.Length)
+        {
+            throw new InvalidOperationException();
+        }
+
+        double sum = 0;
+        for (int i = 0; i < data.Length; i++)
+        {
+            sum += this.data[i] * o.data[i];
+        }
+        return sum;
     }
 
     public override string ToString()
     {
-        throw new NotImplementedException();
+        return $"({string.Join(";", data)})";
     }
 }
